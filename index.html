@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conferma partecipazione</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+  background: linear-gradient(135deg, #fcebdc, #f7dfd6, #f9eddf);
+  font-family: Georgia, serif;
+  color: #80604f;
+}
+
+.card {
+  width: 100%;
+  max-width: 430px;
+  padding: 38px 27px;
+  background: rgba(255,255,255,.82);
+  border: 1px solid #d9b99e;
+  border-radius: 18px;
+  box-shadow: 0 10px 35px #9b765322;
+  text-align: center;
+}
+
+h1 {
+  font-size: 34px;
+  font-weight: normal;
+  color: #ad806c;
+  margin: 0 0 12px;
+}
+
+.subtitle {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 27px;
+}
+
+.question {
+  text-align: left;
+  font-size: 17px;
+  margin: 22px 0 13px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  margin: 10px 0;
+  border: 1px solid #dfc5b2;
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.option:has(input:checked) {
+  background: #f7e9df;
+  border-color: #b68b73;
+}
+
+input[type=radio] {
+  accent-color: #ad806c;
+  width: 17px;
+  height: 17px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 13px;
+  border: 1px solid #dfc5b2;
+  border-radius: 10px;
+  resize: vertical;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  background: #fffdfa;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 23px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #b78d78, #d6ad9a);
+  color: white;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.small {
+  font: 12px Arial, sans-serif;
+  color: #a58a7b;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+
+<h1>RSVP</h1>
+
+<p class="subtitle">
+Sarei felice di sapere se sarai presente
+per festeggiare insieme il mio diciottesimo!
+</p>
+
+<div class="question">Confermi la tua presenza?</div>
+
+<label class="option">
+<input type="radio" name="presenza" value="si" checked>
+Sì, ci sarò!
+</label>
+
+<label class="option">
+<input type="radio" name="presenza" value="no">
+Mi dispiace, non potrò esserci
+</label>
+
+<div class="question">
+Allergie e intolleranze
+</div>
+
+<textarea id="allergie"
+placeholder="Segnala eventuali allergie o intolleranze (facoltativo)..."></textarea>
+
+<button onclick="inviaWhatsApp()">
+INVIA CON WHATSAPP
+</button>
+
+<p class="small">
+Grazie per la risposta!
+</p>
+
+</div>
+
+<script>
+function inviaWhatsApp() {
+
+  const numero = "393761917045";
+
+  const scelta = document.querySelector(
+    'input[name="presenza"]:checked'
+  ).value;
+
+  const allergie = document.getElementById(
+    "allergie"
+  ).value.trim();
+
+  let messaggio = "";
+
+  if (scelta === "si") {
+    messaggio =
+      "Ciao! Confermo con piacere la mia presenza " +
+      "al tuo diciottesimo del 27 gennaio 2027!";
+  } else {
+    messaggio =
+      "Ciao! Mi dispiace, ma non potrò esserci " +
+      "al tuo diciottesimo del 27 gennaio 2027. " +
+      "Ti auguro una bellissima festa!";
+  }
+
+  if (allergie) {
+    messaggio +=
+      "\n\nAllergie e intolleranze: " + allergie;
+  }
+
+  const link =
+    "https://wa.me/" + numero +
+    "?text=" + encodeURIComponent(messaggio);
+
+  window.open(link, "_blank");
+}
+</script>
+
+</body>
+</html>
